@@ -225,7 +225,9 @@ class AppTest(unittest.TestCase):
         self.assertIn("you invoice 120, we received 100", page)
         message = re.search(r'<textarea id="refuse-note"[^>]*>\n(.*?)</textarea>', page, re.DOTALL)[1]
         self.visitor.post(f"/invoices/{CHENEVRAL}/refuse", {"note": message})
-        link = re.search(r'href="(mailto:[^"]+)"', self.visitor.get(f"/invoices/{CHENEVRAL}").text)[1]
+        page = self.visitor.get(f"/invoices/{CHENEVRAL}").text
+        self.assertIn("<p>Scierie Chenevral 4471 is refused.</p>", page)
+        link = re.search(r'href="(mailto:[^"]+)"', page)[1]
         self.assertTrue(link.startswith("mailto:bureau@scierie-chenevral.example?subject=Your%20invoice%204471"))
         self.assertIn("54.90 instead of the €52.10 agreed", unquote(link))
 
@@ -238,6 +240,7 @@ class AppTest(unittest.TestCase):
     def test_adding_the_order_number_is_enough(self):
         self.visitor.post(f"/invoices/{PALLETS}/link", {"order": "PO-2026-0020"})
         self.assertEqual((self.status(PALLETS), self.entry(PALLETS).invoice.order), ("accepted", "PO-2026-0020"))
+        self.assertIn("<p>Verlink VL26-3377 now has its order.</p>", self.visitor.get(f"/invoices/{PALLETS}").text)
 
     def test_an_order_that_does_not_exist_cannot_be_added(self):
         self.assertEqual(self.visitor.post(f"/invoices/{PALLETS}/link", {"order": "PO-9"}).status, 422)

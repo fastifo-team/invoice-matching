@@ -77,40 +77,39 @@ def make_app(
     def original(ctx, entry):
         return download(*ledger.original(ctx.conn, entry.id))
 
-    def decide(ctx, entry, form: str, act: Callable, said: str = "") -> web.Response:
-        """Do it and show the invoice, or the pile when something is `said` there. If it cannot be done, say why."""
+    def decide(ctx, entry, form: str, act: Callable, said: str, back: str = "") -> web.Response:
+        """Do it, then say so on the invoice or on the page to go `back` to. If it cannot be done, say why."""
         note = ctx.req.form.get("note", "").replace("\r\n", "\n")
         try:
             act(note)
         except ledger.NotAllowed as problem:
             typed = {"form": form, form: note, "called": ctx.req.form.get("called")}
             return web.Response(pages.invoice(ctx, ledger.get(ctx.conn, entry.id), problem.args[0], typed), 422)
-        if not said:
-            return web.redirect(f"/invoices/{entry.id}")
         ctx.req.session["said"] = {"what": said, "id": entry.id}
-        return web.redirect("/")
+        return web.redirect(back or f"/invoices/{entry.id}")
 
     @app.post("/invoices/{id:int}/link")
     @page
     def link(ctx, entry):
         order = ctx.req.form.get("order", "")
-        return decide(ctx, entry, "link", lambda note: ledger.link(ctx.conn, entry.id, order, ctx.now))
+        return decide(ctx, entry, "link", lambda note: ledger.link(ctx.conn, entry.id, order, ctx.now), "said.linked")
 
     @app.post("/invoices/{id:int}/accept")
     @page
     def accept(ctx, entry):
         called = bool(ctx.req.form.get("called"))
-        return decide(ctx, entry, "accept", lambda note: ledger.accept(ctx.conn, entry.id, note, called, ctx.now), "said.accepted")
+        return decide(ctx, entry, "accept", lambda note: ledger.accept(ctx.conn, entry.id, note, called, ctx.now),
+                      "said.accepted", "/")
 
     @app.post("/invoices/{id:int}/refuse")
     @page
     def refuse(ctx, entry):
-        return decide(ctx, entry, "refuse", lambda note: ledger.refuse(ctx.conn, entry.id, note, ctx.now))
+        return decide(ctx, entry, "refuse", lambda note: ledger.refuse(ctx.conn, entry.id, note, ctx.now), "said.refused")
 
     @app.post("/invoices/{id:int}/reopen")
     @page
     def reopen(ctx, entry):
-        return decide(ctx, entry, "reopen", lambda note: ledger.reopen(ctx.conn, entry.id, ctx.now))
+        return decide(ctx, entry, "reopen", lambda note: ledger.reopen(ctx.conn, entry.id, ctx.now), "said.reopened")
 
     @app.get("/pay")
     @page

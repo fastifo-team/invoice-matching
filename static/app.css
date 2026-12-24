@@ -59,7 +59,7 @@ mark { margin: 0 -11px; padding: 2px 9px; border: 2px solid var(--pen); border-r
 .checks .ok .icon { background: none; color: var(--green); padding: 2px; stroke-width: 2.6; }
 .checks strong { font-weight: 700; }
 .checks .ok strong { font-weight: 400; color: var(--soft); }
-.checks p { margin-top: 2px; color: var(--soft); }
+.checks p { margin-top: 2px; color: var(--soft); overflow-wrap: anywhere; }
 .checks a { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .checks form { margin-top: 10px; }
 
@@ -68,6 +68,7 @@ mark { margin: 0 -11px; padding: 2px 9px; border: 2px solid var(--pen); border-r
 details { border-bottom: 1px solid var(--line-strong); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; font-size: 18px; font-weight: 700; list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
+details textarea { min-height: calc(2lh + 20px); field-sizing: content; }  /* the whole letter, without scrolling */
 summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 5px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
 details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
 .decide form { display: grid; gap: 8px; padding: 0 0 22px; }
@@ -99,6 +100,10 @@ form.total strong { margin-left: 12px; font-size: 28px; font-weight: 760; font-s
 .examples { max-width: 640px; margin-top: 56px; }
 .examples ul { margin-top: 12px; border-top: 1px solid var(--line-strong); }
 
+@media (max-width: 1080px) {
+  .bar .add { margin-left: auto; }
+  .bar .langs { margin-left: 0; }
+}
 @media (max-width: 1000px) {
   .two { grid-template-columns: 1fr; }
   .group li a { grid-template-columns: minmax(0, 1fr) auto; }
@@ -108,9 +113,8 @@ form.total strong { margin-left: 12px; font-size: 28px; font-weight: 760; font-s
   .group .when { grid-column: 2; }
 }
 @media (max-width: 820px) {
-  .bar .add { width: 44px; margin-left: auto; padding: 0; }
+  .bar .add { width: 44px; padding: 0; }
   .bar .add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bar .langs { margin-left: 0; }
   .paper { margin-inline: -16px; }
 }
 @media (max-width: 560px) {
@@ -125,4 +129,8 @@ form.total strong { margin-left: 12px; font-size: 28px; font-weight: 760; font-s
   .group .why:empty { display: none; }
   .account em { display: block; margin: 6px 0 0; }
   .decide .button, form.total .button { width: 100%; }
+}
+@media (max-width: 370px) {
+  .account { font-size: 14px; }
+  .account mark { padding-inline: 5px; }
 }
