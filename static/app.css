@@ -1,0 +1,128 @@
+/* Invoice matching. The invoice lies on the desk, corrected with a red pen. */
+:root {
+  --bar: #ffe48a;
+  --bar-here: #ffffffb0;
+  --pen: #cf0a2c;
+}
+.bar nav b { margin-left: 7px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar .add { min-height: 44px; border-color: #1717334d; background: none; }
+.said { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 18px; padding: 4px 16px; background: var(--ink); color: #fff; font-weight: 600; }
+.said p { padding-block: 10px; }
+.said .quiet { min-height: 44px; color: var(--bar); }
+
+/* The pile */
+.lead { max-width: 860px; margin-bottom: 40px; }
+.lead p { margin-top: 10px; color: var(--soft); font-size: 18px; }
+.group { margin-bottom: 44px; }
+.group h2 { padding-bottom: 12px; }
+.group ul { border-top: 2px solid var(--ink); }
+.group li a { display: grid; grid-template-columns: 240px minmax(0, 1fr) 190px 170px; gap: 4px 28px; padding: 15px 0 16px; border-bottom: 1px solid var(--line-strong); text-decoration: none; }
+.group li a:hover .who strong { text-decoration: underline; }
+.group strong { font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+.group small { display: block; font-size: 15px; }
+.why { line-height: 1.5; font-variant-numeric: tabular-nums; }
+.why i { display: block; font-style: normal; }
+.when { color: var(--soft); font-size: 15px; line-height: 1.6; text-align: right; }
+.sum { text-align: right; font-variant-numeric: tabular-nums; }
+.sum em { display: block; color: var(--pen); font-size: 15px; font-style: normal; font-weight: 650; }
+
+/* One invoice */
+.two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr); align-items: start; gap: 40px clamp(32px, 4.5vw, 64px); }
+.paper { padding: clamp(24px, 4.2vw, 56px); background: #fff; box-shadow: 0 1px 2px #17173326, 0 22px 44px #1717331a; }
+.paper header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; }
+.paper h1 { font-size: clamp(26px, 2.5vw, 34px); }
+.paper header p { margin-top: 6px; color: var(--soft); font-size: 15px; }
+.paper dl div { display: flex; justify-content: space-between; gap: 24px; padding: 3px 0; }
+.paper dt { color: var(--soft); }
+.paper dd { text-align: right; font-weight: 600; }
+.paper table { width: 100%; margin-top: 44px; border-collapse: collapse; }
+.paper th { padding: 0 0 9px 18px; border-bottom: 2px solid var(--ink); color: var(--soft); font-size: 15px; font-weight: 600; text-align: right; white-space: nowrap; }
+.paper td { padding: 14px 0 14px 18px; border-bottom: 1px solid var(--line); line-height: 1.4; text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+.paper th:first-child, .paper td:first-child { padding-left: 0; text-align: left; }
+.totals { width: 300px; max-width: 100%; margin: 20px 0 0 auto; font-variant-numeric: tabular-nums; }
+.totals .total { margin-top: 6px; font-size: 22px; font-weight: 720; letter-spacing: -.02em; }
+.totals .total dt, .totals .total dd { color: var(--ink); font-weight: inherit; }
+.account { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
+.account span { margin-right: 10px; color: var(--soft); font-weight: 400; }
+mark { margin: 0 -11px; padding: 2px 9px; border: 2px solid var(--pen); border-radius: 20px; background: none; color: inherit; }
+.paper em { display: block; margin-top: 5px; color: var(--pen); font-size: 15px; font-style: normal; font-weight: 700; }
+.account mark { margin: 0; }
+.account em { display: inline-block; margin: 0 0 0 8px; }
+.origin { margin-top: 18px; color: var(--soft); font-size: 15px; }
+.origin a { color: var(--ink); font-weight: 600; }
+
+.verdict { font-size: clamp(26px, 2.4vw, 34px); font-weight: 760; font-stretch: 112%; line-height: 1.12; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.checks { margin: 22px 0 30px; }
+.checks li { display: flex; gap: 13px; padding: 5px 0; }
+.checks li:not(.ok) { padding: 0 0 16px; }
+.checks .icon { width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--pen); color: #fff; stroke-width: 3.4; }
+.checks .ok .icon { background: none; color: var(--green); padding: 2px; stroke-width: 2.6; }
+.checks strong { font-weight: 700; }
+.checks .ok strong { font-weight: 400; color: var(--soft); }
+.checks p { margin-top: 2px; color: var(--soft); }
+.checks a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.checks form { margin-top: 10px; }
+
+/* Deciding */
+.decide { border-top: 2px solid var(--ink); }
+details { border-bottom: 1px solid var(--line-strong); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; font-size: 18px; font-weight: 700; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 5px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+.decide form { display: grid; gap: 8px; padding: 0 0 22px; }
+.decide form .button, .decide form .plain { justify-self: start; margin-top: 8px; }
+.decide .soft { font-size: 15px; }
+.tick { display: flex; gap: 12px; margin-bottom: 8px; font-weight: 500; }
+.tick input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; border: 0; accent-color: var(--violet); }
+.outcome { padding: 22px 0 26px; border-block: 2px solid var(--ink); }
+.outcome .note { margin-bottom: 18px; white-space: pre-line; }
+.history { margin-top: 22px; color: var(--soft); font-size: 15px; }
+.history li { padding: 3px 0; }
+.history time { margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+/* Payments */
+form.total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin: -20px 0 56px; }
+form.total p { font-size: 18px; }
+form.total strong { margin-left: 12px; font-size: 28px; font-weight: 760; font-stretch: 108%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.files li, .examples li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 52px; border-bottom: 1px solid var(--line-strong); }
+.files h2 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.files a, .examples a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.files span, .examples span { color: var(--soft); }
+.files b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* Adding a file */
+.new { display: grid; gap: 10px; max-width: 640px; }
+.new input[type=file] { padding: 44px 24px; border: 2px dashed var(--line-strong); border-radius: 14px; cursor: pointer; }
+.new input[type=file]:hover { border-color: var(--ink); }
+.new .button { justify-self: start; margin-top: 6px; }
+.examples { max-width: 640px; margin-top: 56px; }
+.examples ul { margin-top: 12px; border-top: 1px solid var(--line-strong); }
+
+@media (max-width: 1000px) {
+  .two { grid-template-columns: 1fr; }
+  .group li a { grid-template-columns: minmax(0, 1fr) auto; }
+  .group .who { grid-column: 1; }
+  .group .sum { grid-column: 2; grid-row: 1; }
+  .group .why { grid-column: 1; }
+  .group .when { grid-column: 2; }
+}
+@media (max-width: 820px) {
+  .bar .add { width: 44px; margin-left: auto; padding: 0; }
+  .bar .add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar .langs { margin-left: 0; }
+  .paper { margin-inline: -16px; }
+}
+@media (max-width: 560px) {
+  .bar { column-gap: 8px; }
+  .paper header { grid-template-columns: 1fr; }
+  .paper table { margin-top: 28px; font-size: 14.5px; }
+  .paper th, .paper td { padding-left: 14px; }
+  .paper td mark { margin: 0 -7px; padding: 1px 5px; }
+  .paper th { white-space: normal; font-size: 14px; }
+  .group .when { grid-column: 1 / -1; text-align: left; }
+  .group .why { grid-column: 1 / -1; }
+  .group .why:empty { display: none; }
+  .account em { display: block; margin: 6px 0 0; }
+  .decide .button, form.total .button { width: 100%; }
+}
