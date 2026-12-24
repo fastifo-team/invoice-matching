@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from contextlib import closing
 from datetime import date, datetime, timedelta
 from decimal import Decimal as D
 from pathlib import Path
@@ -144,7 +145,7 @@ class AppTest(unittest.TestCase):
         (source / "notes.txt").write_bytes(b"not read")
         report = app.import_folder(self.db, source, NOW, i18n.Language(TEXTS, "en"))
         self.assertEqual([line.split(": ", 1)[1] for line in report],
-                         ["Price above the order", "This is not an electronic invoice we can read.", "Ready to pay"])
+                         ["This is not an electronic invoice we can read.", "Price above the order", "Ready to pay"])
         (source / "empty").mkdir()
         self.assertEqual(app.import_folder(self.db, source / "empty", NOW, i18n.Language(TEXTS, "fr")),
                          ["Il n'y a aucun fichier .pdf ou .xml dans ce dossier."])
@@ -339,6 +340,13 @@ class AppTest(unittest.TestCase):
     def test_everything_on_a_page_is_read_at_the_same_instant(self):
         with mock.patch.object(app.pages, "pile", lambda ctx, entries: str(ctx.conn.in_transaction)):
             self.assertEqual(self.visitor.get("/").text, "True")
+
+    def test_a_first_start_that_is_interrupted_starts_again_from_nothing(self):
+        with mock.patch("demo.ledger.receive", side_effect=[None, KeyboardInterrupt]), self.assertRaises(KeyboardInterrupt):
+            app.open_folder(self.folder / "new", NOW)
+        app.open_folder(self.folder / "new", NOW)
+        with closing(ledger.connect(self.folder / "new" / "invoices.db")) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM invoices").fetchone()[0], PALLETS)
 
     def test_unknown_addresses(self):
         for url in ("/invoices/99", "/invoices/99/file", "/runs/9", "/examples/other.xml", "/static/../ledger.py"):

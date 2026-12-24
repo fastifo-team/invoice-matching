@@ -75,7 +75,7 @@ Python, with its standard library only, and Anthropic's official library if you 
 | [demo.py](demo.py), [writers.py](writers.py) | The invented company, and the invoices of its suppliers |
 | [web.py](web.py), [i18n.py](i18n.py) | The small base shared by our demonstrations |
 
-`python3 -m unittest` runs the 76 tests.
+`python3 -m unittest` runs the 77 tests.
 
 ## Contact
 

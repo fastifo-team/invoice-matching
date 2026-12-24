@@ -75,7 +75,7 @@ Du Python, avec sa seule bibliothèque standard, et la bibliothèque officielle 
 | [demo.py](demo.py), [writers.py](writers.py) | L'entreprise inventée, et les factures de ses fournisseurs |
 | [web.py](web.py), [i18n.py](i18n.py) | La petite base commune à nos démonstrations |
 
-`python3 -m unittest` lance les 76 tests.
+`python3 -m unittest` lance les 77 tests.
 
 ## Contact
 

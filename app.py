@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
@@ -167,17 +168,18 @@ def make_app(
 def open_folder(folder: Path, now: datetime, language: str = "en") -> None:
     """Create the database, and the invented company the first time."""
     folder.mkdir(parents=True, exist_ok=True)
-    conn = ledger.connect(folder / "invoices.db")
-    conn.executescript(ledger.SCHEMA)
-    if not conn.execute("SELECT 1 FROM suppliers").fetchone():
-        demo.fill(conn, now, language)
-    conn.close()
+    with closing(ledger.connect(folder / "invoices.db")) as conn:
+        ledger.create_tables(conn)
+        with ledger.transaction(conn):  # interrupted in the middle, it starts again from nothing
+            if not conn.execute("SELECT 1 FROM suppliers").fetchone():
+                demo.fill(conn, now, language)
 
 
 def import_folder(conn, source: Path, now: datetime, t: i18n.Language, ai: ledger.Reader | None = None) -> list[str]:
     """Read every file. One that cannot be read is named, and does not stop the others."""
     report = []
-    for path in sorted(p for p in source.iterdir() if p.suffix.lower() in (".pdf", ".xml")):
+    files = [path for path in source.iterdir() if path.suffix.lower() in (".pdf", ".xml")]
+    for path in sorted(files, key=lambda path: path.name.lower()):  # the same order on every system
         try:
             invoice_id, new = ledger.receive(conn, path.read_bytes(), path.name, now, ai)
         except Unreadable as problem:

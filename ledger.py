@@ -112,9 +112,16 @@ def connect(path: Path) -> sqlite3.Connection:
     return conn
 
 
+def create_tables(conn: sqlite3.Connection) -> None:
+    conn.executescript(f"BEGIN IMMEDIATE; {SCHEMA} COMMIT;")
+
+
 @contextmanager
 def transaction(conn: sqlite3.Connection):
     """All or nothing, and one writer at a time."""
+    if conn.in_transaction:  # part of a larger one
+        yield
+        return
     conn.execute("BEGIN IMMEDIATE")
     try:
         yield
